@@ -1,0 +1,53 @@
+
+name: Extract ATHQ Project
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '*.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract project archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP_FILE="$(find . -maxdepth 1 -type f -iname '*.zip' -print -quit)"
+          if [ -z "$ZIP_FILE" ]; then
+            echo "::error::No ZIP archive found."
+            exit 1
+          fi
+
+          mkdir -p extracted
+          unzip -q "$ZIP_FILE" -d extracted
+
+          if [ -d extracted/athq_release ]; then
+            cp -a extracted/athq_release/. .
+          elif [ -f extracted/index.html ] && [ -f extracted/admin.html ]; then
+            cp -a extracted/. .
+          else
+            echo "::error::ZIP structure not recognized."
+            find extracted -maxdepth 3 -type f | head -80
+            exit 1
+          fi
+
+          rm -rf extracted
+          rm -f "$ZIP_FILE"
+
+      - name: Commit extracted website
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Restore ATHQ website files" || echo "No changes"
+          git push
+          
