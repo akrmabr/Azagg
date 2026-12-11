@@ -1,0 +1,35 @@
+
+name: Extract ATHQ Project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract project files
+        run: |
+          mkdir -p extracted
+          unzip -o athq_supabase_release.zip -d extracted
+
+          cp -a extracted/athq_release/. .
+
+          rm -rf extracted
+          rm -f athq_supabase_release.zip
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract ATHQ project files" || echo "No changes"
+          git push
+          
