@@ -117,3 +117,28 @@ input[type=file]{font-family:inherit;background:#f8fafc;border-color:#cbd9e8}
  .panel{padding:15px}
  .dialog{padding:22px 16px}
 }
+
+
+/* FINAL AZAGG IDENTITY — GOLD REMOVED COMPLETELY */
+:root{
+ --gold:#20b8c7;--teal:#174b83;--teal-dark:#10365f;
+ --paper:#f3f7fb;--line:#e3ebf3;--soft:#eaf4fa;
+ --accent:#20b8c7;--accent-dark:#087f9c;
+}
+body{background:#f3f7fb;color:#172b45}
+.brand-copy small{color:#66839d!important}
+.side{background:linear-gradient(180deg,#10345d 0%,#0a2545 100%)}
+.nav span{color:#64d3dc!important}
+.nav.active span{color:#087f9c!important}
+.side-title{color:#a9c8df!important}
+.nav:hover{background:#ffffff16}
+.stat:before{background:#22b8c7!important}
+.btn.gold{background:linear-gradient(135deg,#27c5cf,#1497b5)!important;color:#062f48!important;box-shadow:0 4px 12px #159ab526!important}
+.btn.gold:hover{filter:brightness(1.04)}
+.reminder{background:#effbfc!important;border-color:#bde9ee!important;color:#18576a!important}
+.reminder .btn.gold{color:#062f48!important}
+.pill{background:#eaf4fa;color:#245a83}
+.toast{background:#103b65}
+.empty{background:#f7fbfd;border-color:#d7e6f0}
+input[type=file]{border-color:#b9dce5}
+@media(max-width:900px){.side{background:linear-gradient(90deg,#10345d,#174b83)}}
