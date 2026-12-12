@@ -30,3 +30,6 @@ main{padding:clamp(20px,3vw,38px);max-width:1540px;width:100%;margin:0 auto}.pag
 .brand-copy b{color:#0b4d9d}.brand-copy small{color:#b86b16}
 @media(max-width:900px){.side{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center}.side-title{display:block;width:100%;padding:5px 8px 0;margin:0;border:0}.nav{width:auto;flex:1 1 21%;justify-content:center}.nav:before{display:none}}
 @media(max-width:520px){.side{display:flex;flex-direction:row;flex-wrap:wrap}.side-title{width:100%;text-align:right}.nav{flex:1 1 22%;font-size:10px;padding:8px 3px}.nav:before{display:none}}
+
+/* Document archive attachment controls */
+input[type=file]{max-width:100%;padding:10px;border:1px dashed #c7d2df;border-radius:10px;background:#fbfcfd;color:#34445a}.actions{flex-wrap:wrap}.table-wrap{overflow-x:auto}
