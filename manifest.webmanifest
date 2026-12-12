@@ -3,8 +3,8 @@
   "short_name": "عذق",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f5f6f2",
-  "theme_color": "#f7f8f5",
+  "background_color": "#123B68",
+  "theme_color": "#123B68",
   "lang": "ar",
   "dir": "rtl"
 }
