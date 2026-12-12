@@ -142,3 +142,15 @@ body{background:#f3f7fb;color:#172b45}
 .empty{background:#f7fbfd;border-color:#d7e6f0}
 input[type=file]{border-color:#b9dce5}
 @media(max-width:900px){.side{background:linear-gradient(90deg,#10345d,#174b83)}}
+
+/* Local access screen */
+.auth-wrap{min-height:70vh;display:grid;place-items:center;padding:24px}
+.auth-card{width:min(440px,100%);background:#fff;border:1px solid #e2eaf2;border-radius:22px;padding:30px;box-shadow:0 18px 55px #123b6812;display:grid;gap:12px}
+.auth-card>img{width:86px;height:86px;object-fit:contain;margin:auto}
+.auth-card h1{text-align:center;color:#174b83;margin:0;font-size:26px}
+.auth-card p{text-align:center;color:#718096;margin:0 0 8px}
+.auth-card label{font-size:13px;font-weight:700;color:#52677f}
+.auth-card input{width:100%;border:1px solid #dce5ef;border-radius:10px;padding:12px;font:inherit;margin:4px 0 10px}
+.auth-card .btn{width:100%;margin-top:8px}
+.auth-card small{font-size:11px;color:#718096;line-height:1.8}
+.auth-card .auth-note{border-top:1px solid #e7edf4;padding-top:12px;margin-top:5px}
